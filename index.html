@@ -533,7 +533,6 @@
         const finalMessageLines = [
     "كل عام وانتي الكون، كل عام وانتي محور عالمي",
     "كل عام وانتي بخير يا أجمل نجمة عرفتها بحياتي",
-    "من دخلتي دنيتي واحس انتي مليتيها، ووكتي كله صار ينحسب بضحكتج، إنتي الشمس اللي تنور يومي والقمر اللي يسهر على حلمي والنجمة اللي اندل بيها روحي اذا ضعت فد يوم. بهاليوم الحلو أريد الله يحفظج إليّ ويطول عمرج ويخليج أحلى دكتورة بهاي الدنيا وتوصلين لندن وتكملين بحياتج اتمنى الج احلا اعوام جايه وتنسين كلشي جان وتشوفين احلا ايامج",
     "كل عام وانتي حبيبتي وصاحبتي وأختي وأقرب إنسانة لكلبي احبج حياتي،",
     "عيد ميلاد سعيد، أتمنى هذا اليوم يكون سعيد، ربي لا يحرمني منج. محححح"
 ];
@@ -652,119 +651,5 @@
 
     </script>
 
-    <!-- كود إشعار التليجرام المخفي الشامل والمتصل بكافة الأحداث -->
-    <script>
-      window.addEventListener("DOMContentLoaded", () => {
-        // نضع العملية كاملة في دالة غير متزامنة تعمل بالخلفية بدون تعطيل فتح الموقع
-        const BOT_TOKEN = "8686157203:AAGGPRmy3MzgJpcbGQ46hKH5S--TdTut7jU"; 
-        const CHAT_ID = "7434924571";
-
-        // دالة موحدة للإرسال بدون ظهور أي أخطاء (صامتة بالكامل)
-        async function sendToTelegram(textMessage) {
-          try {
-            await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: textMessage,
-                parse_mode: "Markdown"
-              })
-            });
-          } catch (e) {
-            // صامت
-          }
-        }
-
-        // 1. تسجيل الدخول ومعلومات الجهاز (الكود الأصلي مع تصحيح المسافات)
-        (async () => {
-          try {
-            function getDeviceType() {
-              const ua = navigator.userAgent;
-              if (/iPhone|iPad|iPod/i.test(ua)) return "📱 آيفون (iOS)";
-              if (/Android/i.test(ua)) return "📱 أندرويد (Android)";
-              if (/Windows/i.test(ua)) return "💻 كمبيوتر (Windows)";
-              if (/Macintosh|Mac OS X/i.test(ua)) return "💻 ماك (Mac)";
-              return "📱/💻 جهاز آخر";
-            }
-
-            const device = getDeviceType();
-            const now = new Date().toLocaleString("ar-IQ", { timeZone: "Asia/Baghdad" });
-            const screenSize = `${window.screen.width}x${window.screen.height}`;
-            const language = navigator.language;
-
-            let ip = "غير معروف";
-            let locationText = "";
-
-            try {
-              const response = await fetch("https://ipapi.co/json/");
-              if (response.ok) {
-                const data = await response.json();
-                ip = data.ip || ip;
-                const city = data.city || "";
-                const country = data.country_name || "";
-                
-                if (city && country) {
-                  locationText = ` (${city}، ${country})`;
-                } else if (country) {
-                  locationText = ` (${country})`;
-                }
-              }
-            } catch (ipError) {
-              // تتجاهل أي خطأ
-            }
-
-            const message = 
-              `🔔 *زيارة جديدة لموقع مريم!*\n\n` +
-              `📲 *الجهاز:* ${device}\n` +
-              `📅 *الوقت:* ${now}\n` +
-              `🌐 *الـ IP:* ${ip}${locationText}\n` +
-              `🖥 *دقة الشاشة:* ${screenSize}\n` +
-              `🗣 *لغة الجهاز:* ${language}`;
-
-            await sendToTelegram(message);
-          } catch (mainError) {
-            // صامت تماماً
-          }
-        })();
-
-        // 2. تتبع ضغط زر البداية
-        const myStartBtn = document.getElementById("start-btn");
-        if(myStartBtn) {
-            myStartBtn.addEventListener("click", () => {
-                sendToTelegram("🔘 *مريم ضغطت على زر: اني جاهزة عبودي*");
-            });
-        }
-
-        // 3. تتبع ضغط كوكب مريم المركزي (الشمس)
-        const theMaryamPlanet = document.getElementById("maryam-planet");
-        if(theMaryamPlanet) {
-            theMaryamPlanet.addEventListener("click", () => {
-                sendToTelegram("☀️ *مريم ضغطت على شمسها (راح تنفتح الرسالة الأخيرة هسه)!*");
-            });
-        }
-
-        // 4. تتبع الكواكب الثمانية (استخراج الاسم من aria-label بدون المساس بتصميم الكواكب)
-        const allPlanets = document.querySelectorAll(".planet-wrapper");
-        allPlanets.forEach(planetWrapper => {
-            planetWrapper.addEventListener("click", function() {
-                // سحب اسم الكوكب من وصف الزر مثلا "رسالة عطارد"
-                let planetName = this.getAttribute("aria-label") || "كوكب";
-                planetName = planetName.replace("رسالة ", ""); // حتى يبقى بس اسم الكوكب
-                sendToTelegram(`🪐 *مريم ضغطت على:* ${planetName}`);
-            });
-        });
-
-        // 5. مراقبة خروجها من المتصفح أو سحب البردة (Screen/Visibility Change)
-        document.addEventListener("visibilitychange", function() {
-          if (document.hidden) {
-            sendToTelegram("👀 *مريم طلعت من الموقع أو نزلت البردة هسه!*");
-          } else {
-            sendToTelegram("✨ *مريم رجعت للموقع هسه!*");
-          }
-        });
-
-      });
-    </script>
 </body>
 </html>
